@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Label Nama</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        .label-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Memastikan warna background tercetak saat print */
+        @media print {
+            body, html {
+                background-color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                min-height: auto !important;
+                height: auto !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-area {
+                padding: 0 !important;
+                margin-left: 0 !important; /* Menghilangkan margin dari sidebar saat print */
+                width: 100% !important;
+                max-width: 100% !important;
+                display: block !important;
+            }
+            .paper-preview {
+                min-height: 0 !important; /* Mencegah halaman kosong akibat paksaan tinggi A4 */
+                margin: 0 !important;
+            }
+            @page {
+                margin: 1cm;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex font-sans text-gray-800 min-h-screen">
+
+    <!-- SIDEBAR KONTROL -->
+    <div class="w-80 bg-white shadow-xl flex flex-col h-screen fixed overflow-y-auto no-print border-r border-gray-200 z-10">
+        <div class="p-6 bg-blue-600 text-white">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4a2 2 0 0 1 2-2h8.5L20 7.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"/><polyline points="14 2 14 8 20 8"/><path d="M5 11h8"/><path d="M5 15h8"/><path d="M5 19h4"/></svg>
+                Generator Label
+            </h1>
+            <p class="text-blue-100 text-sm mt-1">Atur dimensi & cetak langsung</p>
+        </div>
+
+        <div class="p-6 flex flex-col gap-6 flex-grow">
+            
+            <!-- Input Data -->
+            <div>
+                <label class="block text-sm font-semibold mb-2 text-gray-700">Data (Nama, Nomor ID)</label>
+                <textarea id="dataInput" class="w-full h-40 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm font-mono whitespace-pre" placeholder="Nama Lengkap, 123/456&#10;Nama Kedua, 789/012"></textarea>
+                <p class="text-xs text-gray-500 mt-1">Format: Nama, ID (pisahkan dengan koma). Satu baris per label.</p>
+            </div>
+
+            <hr class="border-gray-200" />
+
+            <!-- Dimensi Label -->
+            <div>
+                <h3 class="font-semibold text-gray-700 mb-3">Dimensi Label</h3>
+                
+                <div class="mb-4">
+                    <div class="flex justify-between mb-1">
+                        <label class="text-sm">Lebar (px)</label>
+                        <span id="valCardWidth" class="text-sm font-bold text-blue-600">320px</span>
+                    </div>
+                    <input type="range" id="cardWidth" min="150" max="600" value="320" class="w-full accent-blue-600" />
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between mb-1">
+                        <label class="text-sm">Tinggi (px)</label>
+                        <span id="valCardHeight" class="text-sm font-bold text-blue-600">110px</span>
+                    </div>
+                    <input type="range" id="cardHeight" min="50" max="300" value="110" class="w-full accent-blue-600" />
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between mb-1">
+                        <label class="text-sm">Tebal Garis Border</label>
+                        <span id="valBorderWidth" class="text-sm font-bold text-blue-600">5px</span>
+                    </div>
+                    <input type="range" id="borderWidth" min="1" max="15" value="5" class="w-full accent-blue-600" />
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between mb-1">
+                        <label class="text-sm">Lekukan Sudut (px)</label>
+                        <span id="valBorderRadius" class="text-sm font-bold text-blue-600">55px</span>
+                    </div>
+                    <input type="range" id="borderRadius" min="0" max="150" value="55" class="w-full accent-blue-600" />
+                </div>
+            </div>
+
+            <hr class="border-gray-200" />
+
+            <!-- Pengaturan Teks -->
+            <div>
+                <h3 class="font-semibold text-gray-700 mb-3">Pengaturan Teks</h3>
+                
+                <div class="mb-4">
+                    <div class="flex justify-between mb-1">
+                        <label class="text-sm">Ukuran Font Nama</label>
+                        <span id="valNameFontSize" class="text-sm font-bold text-blue-600">20px</span>
+                    </div>
+                    <input type="range" id="nameFontSize" min="10" max="40" value="20" class="w-full accent-blue-600" />
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between mb-1">
+                        <label class="text-sm">Ukuran Font ID</label>
+                        <span id="valIdFontSize" class="text-sm font-bold text-blue-600">14px</span>
+                    </div>
+                    <input type="range" id="idFontSize" min="8" max="30" value="14" class="w-full accent-blue-600" />
+                </div>
+            </div>
+
+            <hr class="border-gray-200" />
+
+            <!-- Tata Letak Cetak -->
+            <div>
+                <h3 class="font-semibold text-gray-700 mb-3">Layout Halaman</h3>
+                
+                <div class="mb-4">
+                    <div class="flex justify-between mb-1">
+                        <label class="text-sm">Jumlah Kolom</label>
+                        <span id="valColumns" class="text-sm font-bold text-blue-600">2</span>
+                    </div>
+                    <input type="range" id="columns" min="1" max="5" value="2" class="w-full accent-blue-600" />
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between mb-1">
+                        <label class="text-sm">Jarak Antar Baris (px)</label>
+                        <span id="valRowGap" class="text-sm font-bold text-blue-600">24px</span>
+                    </div>
+                    <input type="range" id="rowGap" min="0" max="100" value="24" class="w-full accent-blue-600" />
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between mb-1">
+                        <label class="text-sm">Jarak Antar Kolom (px)</label>
+                        <span id="valColGap" class="text-sm font-bold text-blue-600">24px</span>
+                    </div>
+                    <input type="range" id="colGap" min="0" max="100" value="24" class="w-full accent-blue-600" />
+                </div>
+                
+                <div class="mb-4">
+                    <label class="text-sm block mb-1">Warna Background</label>
+                    <input type="color" id="bgColor" value="#FCE8A1" class="w-full h-10 rounded cursor-pointer border border-gray-300 p-1" />
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tombol Print -->
+        <div class="p-4 border-t border-gray-200 bg-gray-50">
+            <button onclick="window.print()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                Cetak Label (Ctrl+P)
+            </button>
+        </div>
+    </div>
+
+    <!-- AREA PREVIEW / AREA CETAK -->
+    <div class="ml-80 w-full p-8 print-area flex justify-center">
+        <!-- Kertas Putih (Preview) -->
+        <div class="bg-white p-8 shadow-sm print:shadow-none print:p-0 paper-preview" style="min-height: 297mm; width: 100%; max-width: 210mm;">
+            <div id="previewGrid" style="display: grid; justify-items: center;">
+                <!-- Label akan dirender di sini oleh JavaScript -->
+            </div>
+            
+            <!-- Pesan Kosong -->
+            <div id="emptyMessage" class="hidden flex-col items-center justify-center h-full text-gray-400 no-print mt-20">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mb-4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <p>Masukkan data di panel sebelah kiri untuk melihat preview.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Logika -->
+    <script>
+        const defaultData = `Abizard Maulana Pranata, 2605/3180075775
+Faiz Alfarizqi, 2615/3190740168
+Adzril Alfariz, 2606/3192345146
+Daffa Pratama, 2614/3198476493
+Alta Adzkia, 2607/3192021768
+Frizky Marfel, 2616/3187825713
+Anggriani, 2608/3194397854
+Gabriella Manurung, 2617/3192958385`;
+
+        // Ambil elemen DOM
+        const dataInput = document.getElementById('dataInput');
+        const cardWidth = document.getElementById('cardWidth');
+        const cardHeight = document.getElementById('cardHeight');
+        const borderWidth = document.getElementById('borderWidth');
+        const borderRadius = document.getElementById('borderRadius');
+        const nameFontSize = document.getElementById('nameFontSize');
+        const idFontSize = document.getElementById('idFontSize');
+        const columns = document.getElementById('columns');
+        const rowGap = document.getElementById('rowGap');
+        const colGap = document.getElementById('colGap');
+        const bgColor = document.getElementById('bgColor');
+        
+        const previewGrid = document.getElementById('previewGrid');
+        const emptyMessage = document.getElementById('emptyMessage');
+
+        // Set default text
+        if (dataInput) {
+            dataInput.value = defaultData;
+        }
+
+        // Fungsi render utama
+        function renderLabels() {
+            // Cek jika elemen ada sebelum mengupdate textcontent untuk menghindari error
+            if(document.getElementById('valCardWidth')) document.getElementById('valCardWidth').textContent = cardWidth.value + 'px';
+            if(document.getElementById('valCardHeight')) document.getElementById('valCardHeight').textContent = cardHeight.value + 'px';
+            if(document.getElementById('valBorderWidth')) document.getElementById('valBorderWidth').textContent = borderWidth.value + 'px';
+            if(document.getElementById('valBorderRadius')) document.getElementById('valBorderRadius').textContent = borderRadius.value + 'px';
+            if(document.getElementById('valNameFontSize')) document.getElementById('valNameFontSize').textContent = nameFontSize.value + 'px';
+            if(document.getElementById('valIdFontSize')) document.getElementById('valIdFontSize').textContent = idFontSize.value + 'px';
+            if(document.getElementById('valColumns')) document.getElementById('valColumns').textContent = columns.value;
+            if(document.getElementById('valRowGap')) document.getElementById('valRowGap').textContent = rowGap.value + 'px';
+            if(document.getElementById('valColGap')) document.getElementById('valColGap').textContent = colGap.value + 'px';
+
+            // Parse Data
+            const textLines = dataInput.value.split('\n');
+            const parsedData = textLines.map((line) => {
+                if (!line.trim()) return null;
+                const parts = line.split(',');
+                return {
+                    name: parts[0] ? parts[0].trim() : '',
+                    number: parts[1] ? parts[1].trim() : ''
+                };
+            }).filter(item => item !== null);
+
+            // Update Grid Layout
+            previewGrid.style.gridTemplateColumns = `repeat(${columns.value}, 1fr)`;
+            previewGrid.style.rowGap = `${rowGap.value}px`;
+            previewGrid.style.columnGap = `${colGap.value}px`;
+            
+            // Render HTML Label
+            if (parsedData.length === 0) {
+                previewGrid.innerHTML = '';
+                emptyMessage.classList.remove('hidden');
+                emptyMessage.classList.add('flex');
+            } else {
+                emptyMessage.classList.add('hidden');
+                emptyMessage.classList.remove('flex');
+                
+                let html = '';
+                parsedData.forEach(item => {
+                    html += `
+                        <div class="label-font" style="
+                            width: ${cardWidth.value}px;
+                            height: ${cardHeight.value}px;
+                            background-color: ${bgColor.value};
+                            border: ${borderWidth.value}px solid black;
+                            border-radius: ${borderRadius.value}px;
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: center;
+                            align-items: center;
+                            text-align: center;
+                            padding: 10px 20px;
+                            box-sizing: border-box;
+                            overflow: hidden;
+                            break-inside: avoid;
+                            page-break-inside: avoid;
+                        ">
+                            <div style="
+                                font-size: ${nameFontSize.value}px;
+                                font-weight: 800;
+                                color: black;
+                                line-height: 1.2;
+                                margin-bottom: 4px;
+                                white-space: nowrap;
+                                text-overflow: ellipsis;
+                                overflow: hidden;
+                                width: 100%;
+                            ">
+                                ${item.name}
+                            </div>
+                            ${item.number ? `
+                            <div style="
+                                font-size: ${idFontSize.value}px;
+                                font-weight: 700;
+                                color: black;
+                            ">
+                                ${item.number}
+                            </div>` : ''}
+                        </div>
+                    `;
+                });
+                previewGrid.innerHTML = html;
+            }
+        }
+
+        // Tambahkan Event Listener ke semua input. Filter null jika ada elemen yang terlewat.
+        const inputs = [dataInput, cardWidth, cardHeight, borderWidth, borderRadius, nameFontSize, idFontSize, columns, rowGap, colGap, bgColor];
+        inputs.forEach(input => {
+            if (input) {
+                input.addEventListener('input', renderLabels);
+            }
+        });
+
+        // Render pertama kali saat halaman dimuat
+        renderLabels();
+    </script>
+</body>
+</html>
